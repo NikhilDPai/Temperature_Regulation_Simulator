@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulse & Temp: The Autonomic Connection</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- External Libs -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo">
+        <i data-lucide="activity" class="icon text-cool"></i>
+        <span>Pulse<span class="text-cool">&</span>Temp</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#blueprint">Blueprint</a>
+        <a href="#templab">Temp Lab</a>
+        <a href="#comparison">Comparison</a>
+        <a href="#training">Training</a>
+      </div>
+
+      <button class="mobile-toggle" id="mobile-toggle">
+        <i data-lucide="menu"></i>
+      </button>
+
+      <div class="mobile-nav" id="mobile-nav">
+        <a href="#blueprint" class="mobile-link">Blueprint</a>
+        <a href="#templab" class="mobile-link">Temp Lab</a>
+        <a href="#comparison" class="mobile-link">Comparison</a>
+        <a href="#training" class="mobile-link">Training</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="heat-map"></div>
+      <div class="grid-overlay"></div>
+    </div>
+
+    <div class="container hero-content">
+      <div class="text-content">
+        <h2 class="subtitle">Human Physiology Simulation</h2>
+        <h1 class="title">
+          The <span class="neon-heat">Pulse</span> & <span class="neon-cool">Temp</span><br>
+          Autonomic Connection
+        </h1>
+        <p class="description">
+          Explore how your body fights to maintain balance.
+          From the Sympathetic surge to the Hypothalamus thermostat.
+        </p>
+        <a href="#blueprint" class="btn btn-primary">Start Learning</a>
+      </div>
+
+      <div class="visualizer">
+        <div class="heart-container">
+          <svg viewBox="0 0 500 200" class="ecg-line">
+            <polyline points="0,100 100,100 120,50 140,150 160,100 250,100 300,100 320,50 340,150 360,100 500,100"
+              fill="none" stroke="var(--color-heat)" stroke-width="3" />
+          </svg>
+          <div class="heart-icon">❤️</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <i data-lucide="arrow-down"></i>
+    </div>
+  </section>
+
+  <!-- ANS Blueprint Section -->
+  <section id="blueprint" class="section blueprint-section">
+    <div class="container">
+      <h2 class="section-title">The ANS Blueprint</h2>
+
+      <div class="toggle-container">
+        <button class="toggle-btn" id="btn-para">Rest & Digest</button>
+        <div class="switch-track">
+          <div class="switch-handle" id="switch-handle"></div>
+        </div>
+        <button class="toggle-btn active" id="btn-symp">Fight or Flight</button>
+      </div>
+
+      <div class="blueprint-grid">
+        <!-- Info Panel -->
+        <div class="info-panel" id="ans-info-panel">
+          <h3 id="ans-title">Sympathetic Nervous System</h3>
+          <h4 id="ans-subtitle">Fight or Flight</h4>
+          <p id="ans-desc">Prepares the body for intense physical activity or threat response.</p>
+        </div>
+
+        <!-- Effects Grid -->
+        <div class="effects-grid" id="effects-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="core-graphic">
+        <div class="core-circle" id="core-circle"></div>
+        <p class="core-label" id="core-label">Core Activity Level: HIGH</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Temperature Lab -->
+  <section id="templab" class="section templab-section">
+    <div class="container">
+      <h2 class="section-title">The Temperature Lab</h2>
+
+      <div class="lab-layout">
+        <!-- Controls -->
+        <div class="controls-panel">
+          <div class="thermostat">
+            <h3>Hypothalamus Set Point</h3>
+            <div class="temp-display" id="temp-display">37.0°C</div>
+            <input type="range" id="temp-slider" min="35.0" max="41.0" step="0.1" value="37.0" class="slider">
+            <div class="range-labels">
+              <span>35°C</span><span>37°C</span><span>41°C</span>
+            </div>
+          </div>
+
+          <div class="info-box" id="temp-info-box">
+            <div class="state-header" id="temp-state-header">
+              <!-- Icon Inserted Here -->
+              <span id="temp-state-label">Homeostasis</span>
+            </div>
+            <p class="action-text" id="temp-action">Balanced</p>
+            <p class="desc-text" id="temp-desc">The body is at its optimal operating temperature.</p>
+          </div>
+        </div>
+
+        <!-- Visual -->
+        <div class="visual-panel">
+          <div class="avatar-container" id="avatar-container">
+            <!-- Heat Map Body SVG -->
+            <svg viewBox="0 0 200 400" class="avatar-svg" id="human-svg" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <!-- Skin Heat Gradient -->
+                <radialGradient id="body-heat-gradient" cx="0.5" cy="0.4" r="0.6">
+                  <stop offset="0%" stop-color="#ff0000" id="grad-core" /> <!-- Core -->
+                  <stop offset="60%" stop-color="#ffaa00" id="grad-mid" /> <!-- Mid -->
+                  <stop offset="100%" stop-color="#ffff00" id="grad-edge" /> <!-- Extremities -->
+                </radialGradient>
+
+                <!-- Sweat Droplets Gradient -->
+                <radialGradient id="sweat-gradient">
+                  <stop offset="0%" stop-color="#fff" stop-opacity="0.9" />
+                  <stop offset="100%" stop-color="#fff" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Main Body Silhouette (Uses Gradient) -->
+              <g id="human-body-group">
+                <path id="human-body-path" d="M70,50 C70,25 80,10 100,10 C120,10 130,25 130,50 C130,65 120,80 100,80 C80,80 70,65 70,50 Z
+                      M85,75 L85,90 L115,90 L115,75 Z
+                      M60,90 L140,90 C150,90 155,100 150,150 C145,200 135,220 135,240 L65,240 C65,220 55,200 50,150 C45,100 50,90 60,90 Z
+                      M60,95 L30,150 L40,160 L65,110 Z
+                      M140,95 L170,150 L160,160 L135,110 Z
+                      M65,240 L65,350 L90,350 L90,260 L110,260 L110,350 L135,350 L135,240 Z"
+                  fill="url(#body-heat-gradient)" stroke="#111" stroke-width="1" />
+              </g>
+
+              <!-- Core Temp Text Indicator -->
+              <text id="visual-temp-text" x="100" y="140" text-anchor="middle" fill="#fff" font-size="24"
+                font-weight="bold" style="text-shadow: 0 2px 4px rgba(0,0,0,0.5);">37.0°</text>
+
+              <!-- Shiver Lines -->
+              <g id="shiver-effect" stroke="#00f0ff" stroke-width="2" opacity="0">
+                <path d="M35,150 L55,150" />
+                <path d="M145,150 L165,150" />
+                <path d="M35,250 L55,250" />
+                <path d="M145,250 L165,250" />
+              </g>
+
+              <!-- Sweat Droplets -->
+              <g id="sweat-effect" fill="url(#sweat-gradient)" opacity="0">
+                <circle cx="100" cy="50" r="3" />
+                <circle cx="80" cy="60" r="2.5" />
+                <circle cx="120" cy="60" r="2.5" />
+                <circle cx="100" cy="110" r="3" />
+                <circle cx="90" cy="180" r="2" />
+                <circle cx="110" cy="180" r="2" />
+              </g>
+            </svg>
+            <div class="status-badge" id="temp-status-badge">STATUS: NORMAL</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Activity Comparison -->
+  <section id="comparison" class="section comparison-section">
+    <div class="container">
+      <h2 class="section-title">Walking vs. Running</h2>
+
+      <div class="comp-layout">
+        <div class="context-panel">
+          <p class="intro">Compare cardiovascular and thermoregulatory responses.</p>
+
+          <div class="comp-toggles">
+            <button class="comp-btn active" data-activity="walk">Walking (Low)</button>
+            <button class="comp-btn" data-activity="run">Running (High)</button>
+          </div>
+
+          <div class="stats-grid" id="stats-grid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="chart-panel">
+          <h3 class="chart-title">Physiological Response (30 Mins)</h3>
+          <canvas id="activityChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Training & Adaptation -->
+  <section id="training" class="section training-section">
+    <div class="container">
+      <h2 class="section-title">Training & Adaptation</h2>
+      <div class="training-grid">
+        <div class="card">
+          <div class="icon-wrapper"><i data-lucide="droplets"></i></div>
+          <h3>Plasma Volume Expansion</h3>
+          <p>Within days of heat training, blood plasma volume increases by 10-12%.</p>
+        </div>
+        <div class="card">
+          <div class="icon-wrapper"><i data-lucide="activity"></i></div>
+          <h3>Earlier Sweat Onset</h3>
+          <p>Athletes start sweating at a lower core temperature for proactive cooling.</p>
+        </div>
+        <div class="card">
+          <div class="icon-wrapper"><i data-lucide="shield"></i></div>
+          <h3>Electrolyte Conservation</h3>
+          <p>Sweat becomes more dilute, preserving vital salts needed for muscles.</p>
+        </div>
+      </div>
+
+      <div class="resource-hub">
+        <h3><i data-lucide="book-open"></i> Resource Hub</h3>
+        <div class="citation-list">
+          <a href="#" class="citation">
+            <span class="cite-title">Physiological Adaptations</span>
+            <span class="cite-journal">J. Appl. Phys (2011)</span>
+            <i data-lucide="external-link" size="14"></i>
+          </a>
+          <a href="#" class="citation">
+            <span class="cite-title">Thermoregulation Marathon</span>
+            <span class="cite-journal">Sports Med (2007)</span>
+            <i data-lucide="external-link" size="14"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

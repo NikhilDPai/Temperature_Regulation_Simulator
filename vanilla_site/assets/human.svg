@@ -1,0 +1,45 @@
+<svg viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <radialGradient id="sweat-gradient">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Base Silhouette -->
+  <g id="human-body" fill="#ffdbac" stroke="#111" stroke-width="2">
+    <!-- Head -->
+    <path d="M70,50 C70,25 80,10 100,10 C120,10 130,25 130,50 C130,65 120,80 100,80 C80,80 70,65 70,50 Z" />
+    <!-- Neck -->
+    <path d="M85,75 L85,90 L115,90 L115,75 Z" />
+    <!-- Torso -->
+    <path d="M60,90 L140,90 C150,90 155,100 150,150 C145,200 135,220 135,240 L65,240 C65,220 55,200 50,150 C45,100 50,90 60,90 Z" />
+    <!-- Arms -->
+    <path d="M60,95 L30,150 L40,160 L65,110 Z" />
+    <path d="M140,95 L170,150 L160,160 L135,110 Z" />
+    <!-- Legs -->
+    <path d="M65,240 L65,350 L90,350 L90,260 L110,260 L110,350 L135,350 L135,240 Z" />
+  </g>
+
+  <!-- Brain/Hypothalamus -->
+  <circle id="hypothalamus" cx="100" cy="45" r="8" fill="#00ff9d" opacity="0.8">
+    <animate attributeName="r" values="8;10;8" dur="2s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Shiver Lines (Hidden by default) -->
+  <g id="shiver-effect" stroke="#00f0ff" stroke-width="2" opacity="0">
+    <path d="M20,100 L40,100" />
+    <path d="M160,100 L180,100" />
+    <path d="M20,200 L40,200" />
+    <path d="M160,200 L180,200" />
+  </g>
+
+  <!-- Sweat Droplets (Hidden by default) -->
+  <g id="sweat-effect" fill="url(#sweat-gradient)" opacity="0">
+    <circle cx="80" cy="50" r="3" />
+    <circle cx="120" cy="55" r="2.5" />
+    <circle cx="100" cy="30" r="2" />
+    <circle cx="90" cy="85" r="3" />
+    <circle cx="110" cy="90" r="3" />
+  </g>
+</svg>

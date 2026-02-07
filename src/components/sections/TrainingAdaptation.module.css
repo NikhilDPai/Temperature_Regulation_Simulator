@@ -1,0 +1,54 @@
+.section {
+    padding: 5rem 0;
+    min-height: 80vh;
+    padding-bottom: 8rem;
+    /* Space for footer/hub */
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-bottom: 6rem;
+}
+
+@media (min-width: 768px) {
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    transition: transform 0.3s ease, background 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--color-cool);
+}
+
+.iconWrapper {
+    display: inline-flex;
+    padding: 1rem;
+    background: rgba(0, 240, 255, 0.1);
+    color: var(--color-cool);
+    border-radius: 50%;
+    margin-bottom: 1.5rem;
+}
+
+.cardTitle {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: #fff;
+}
+
+.cardDesc {
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+}
